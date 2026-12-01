@@ -7,21 +7,22 @@
   style.textContent = `
     #touch-ui { position:fixed; inset:0; z-index:20; pointer-events:none; display:none; touch-action:none; user-select:none; -webkit-user-select:none; }
     @media (pointer:coarse), (max-width:900px) { #touch-ui { display:block; } }
-    #touch-stick { position:absolute; left:max(22px, env(safe-area-inset-left)); bottom:max(24px, env(safe-area-inset-bottom)); width:142px; height:142px; border:2px solid rgba(255,255,255,.42); border-radius:50%; background:rgba(20,24,30,.25); pointer-events:auto; touch-action:none; }
+    #touch-look-zone { position:absolute; right:0; top:12%; width:62%; height:72%; pointer-events:auto; touch-action:none; z-index:1; }
+    #touch-stick { position:absolute; z-index:2; left:max(22px, env(safe-area-inset-left)); bottom:max(24px, env(safe-area-inset-bottom)); width:142px; height:142px; border:2px solid rgba(255,255,255,.42); border-radius:50%; background:rgba(20,24,30,.25); pointer-events:auto; touch-action:none; }
     #touch-knob { position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px; border-radius:50%; background:rgba(255,255,255,.48); border:2px solid rgba(255,255,255,.75); box-shadow:0 2px 12px #0008; }
-    .touch-btn { position:absolute; width:68px; height:68px; border-radius:50%; border:2px solid rgba(255,255,255,.72); background:rgba(15,18,24,.42); color:white; font:600 12px system-ui,sans-serif; text-shadow:0 1px 3px #000; pointer-events:auto; touch-action:none; display:grid; place-items:center; }
+    .touch-btn { position:absolute; z-index:3; width:68px; height:68px; border-radius:50%; border:2px solid rgba(255,255,255,.72); background:rgba(15,18,24,.42); color:white; font:600 12px system-ui,sans-serif; text-shadow:0 1px 3px #000; pointer-events:auto; touch-action:none; display:grid; place-items:center; }
     .touch-btn:active,.touch-btn.pressed { background:rgba(255,255,255,.35); }
     #touch-jump { right:max(28px, env(safe-area-inset-right)); bottom:max(34px, env(safe-area-inset-bottom)); }
     #touch-use { right:max(108px, calc(env(safe-area-inset-right) + 108px)); bottom:max(104px, calc(env(safe-area-inset-bottom) + 104px)); }
     #touch-click { right:max(28px, env(safe-area-inset-right)); bottom:max(116px, calc(env(safe-area-inset-bottom) + 116px)); }
-    #touch-hint { position:absolute; right:12px; top:12px; padding:5px 9px; border-radius:8px; color:#fff; background:#0007; font:11px system-ui,sans-serif; opacity:.7; }
+    #touch-hint { position:absolute; z-index:4; right:12px; top:12px; padding:5px 9px; border-radius:8px; color:#fff; background:#0007; font:11px system-ui,sans-serif; opacity:.7; }
     @media (orientation:portrait) { #touch-stick { width:124px;height:124px; } #touch-knob { width:52px;height:52px;margin:-26px; } .touch-btn { width:62px;height:62px; } }
   `;
   document.head.appendChild(style);
 
   const ui = document.createElement('div');
   ui.id = 'touch-ui';
-  ui.innerHTML = '<div id="touch-hint">Drag right side to look</div><div id="touch-stick"><div id="touch-knob"></div></div><button class="touch-btn" id="touch-jump" type="button">JUMP</button><button class="touch-btn" id="touch-use" type="button">USE</button><button class="touch-btn" id="touch-click" type="button">CLICK</button>';
+  ui.innerHTML = '<div id="touch-look-zone"></div><div id="touch-hint">Drag right side to look</div><div id="touch-stick"><div id="touch-knob"></div></div><button class="touch-btn" id="touch-jump" type="button">JUMP</button><button class="touch-btn" id="touch-use" type="button">USE</button><button class="touch-btn" id="touch-click" type="button">CLICK</button>';
   document.body.appendChild(ui);
 
   const keys = {
