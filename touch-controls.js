@@ -5,8 +5,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #touch-ui { position:fixed; inset:0; z-index:20; pointer-events:none; display:none; touch-action:none; user-select:none; -webkit-user-select:none; }
-    @media (pointer:coarse), (max-width:900px) { #touch-ui { display:block; } }
+    #touch-ui { position:fixed; inset:0; z-index:20; pointer-events:none; display:block; touch-action:none; user-select:none; -webkit-user-select:none; }
     #touch-look-zone { position:absolute; right:0; top:12%; width:62%; height:72%; pointer-events:auto; touch-action:none; z-index:1; }
     #touch-stick { position:absolute; z-index:2; left:max(22px, env(safe-area-inset-left)); bottom:max(24px, env(safe-area-inset-bottom)); width:142px; height:142px; border:2px solid rgba(255,255,255,.42); border-radius:50%; background:rgba(20,24,30,.25); pointer-events:auto; touch-action:none; }
     #touch-knob { position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px; border-radius:50%; background:rgba(255,255,255,.48); border:2px solid rgba(255,255,255,.75); box-shadow:0 2px 12px #0008; }
